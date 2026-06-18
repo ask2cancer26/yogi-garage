@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yogi Garage Ltd — Diesel & Diagnostic Specialists, Welling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #0d1525;
+  --bg2:      #162035;
+  --bg3:      #1e2d45;
+  --steel:    #263a56;
+  --line:     #253448;
+  --blue:     #2563eb;
+  --blue-mid: #3b82f6;
+  --blue-lt:  #93c5fd;
+  --blue-glow:rgba(59,130,246,0.18);
+  --paper:    #eef2fa;
+  --muted:    #a0b4cc;
+  --sms-green:#22c55e;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--paper);
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+
+/* ─── NOISE TEXTURE OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.6;
+}
+
+/* ─── GRID BACKGROUND ─── */
+.grid-bg {
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px;
+  height: 64px;
+  background: rgba(13,21,37,0.92);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--paper);
+}
+
+.gear-svg {
+  width: 28px; height: 28px; flex-shrink: 0;
+}
+
+.logo-text {
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.logo-text span { color: var(--blue-lt); }
+
+.nav-links {
+  display: none;
+  gap: 28px;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--paper); }
+
+.nav-cta {
+  display: flex; gap: 8px; align-items: center;
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  text-decoration: none; font-weight: 700;
+  border-radius: 8px; transition: all 0.2s;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--blue); color: #fff;
+  padding: 10px 18px; font-size: 0.85rem;
+  box-shadow: 0 0 0 0 rgba(37,99,235,0.4);
+}
+.btn-primary:hover {
+  background: var(--blue-mid);
+  box-shadow: 0 0 20px rgba(37,99,235,0.4);
+}
+.btn-sms {
+  background: rgba(34,197,94,0.12);
+  color: var(--sms-green);
+  border: 1px solid rgba(34,197,94,0.3);
+  padding: 10px 16px; font-size: 0.85rem;
+}
+.btn-sms:hover {
+  background: rgba(34,197,94,0.2);
+}
+.btn-ghost {
+  border: 1px solid var(--steel); color: var(--paper);
+  padding: 13px 22px; font-size: 0.9rem;
+}
+.btn-ghost:hover { border-color: var(--blue-mid); color: var(--blue-lt); }
+.btn-lg { padding: 16px 28px; font-size: 1rem; border-radius: 10px; }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative; z-index: 1;
+  min-height: 92vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 80px 24px 60px;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 110%, rgba(37,99,235,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 80% 20%, rgba(59,130,246,0.08) 0%, transparent 60%);
+}
+
+.hero-photo-strip {
+  position: absolute;
+  right: -80px; top: 0; bottom: 0; width: 55%;
+  overflow: hidden;
+  opacity: 0.28;
+  background:
+    url('img/yogi-bmw-lift.jpg') center/cover;
+  mask-image: linear-gradient(to right, transparent 0%, black 40%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 40%);
+}
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blue-lt);
+  font-weight: 500;
+}
+
+.hero h1 {
+  margin-top: 20px;
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  max-width: 14ch;
+}
+.hero h1 .accent { color: var(--blue-mid); }
+
+.hero .sub {
+  margin-top: 22px;
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  color: var(--muted);
+  max-width: 42ch;
+  line-height: 1.6;
+}
+
+.hero-actions {
+  margin-top: 36px;
+  display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+}
+
+.hero-trust {
+  margin-top: 52px;
+  display: flex; gap: 10px; flex-wrap: wrap;
+}
+
+.trust-chip {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.8rem; font-weight: 600;
+}
+.trust-chip .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--blue-lt); flex-shrink: 0;
+}
+.trust-chip.green .dot { background: var(--sms-green); }
+
+/* ─── PHOTO MOSAIC ─── */
+.photo-section {
+  position: relative; z-index: 1;
+  padding: 0 24px 64px;
+}
+
+.mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 200px 160px;
+  gap: 8px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.mosaic-item {
+  background: var(--steel);
+  overflow: hidden;
+  position: relative;
+}
+.mosaic-item:first-child {
+  grid-column: 1 / 2;
+  grid-row: 1 / 3;
+}
+.mosaic-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.85) saturate(0.9);
+  transition: transform 0.5s ease;
+}
+.mosaic-item:hover img { transform: scale(1.04); }
+
+.mosaic-label {
+  position: absolute; bottom: 10px; left: 10px;
+  background: rgba(8,14,26,0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.7rem;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.06em;
+  color: var(--blue-lt);
+  text-transform: uppercase;
+}
+
+/* ─── SECTION COMMON ─── */
+section {
+  position: relative; z-index: 1;
+  padding: 64px 24px;
+  border-top: 1px solid var(--line);
+}
+
+.section-label {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.section-line {
+  flex: 1; max-width: 32px; height: 1px; background: var(--blue-mid);
+}
+
+.section-title {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 36px;
+  max-width: 20ch;
+}
+.section-title .accent { color: var(--blue-mid); }
+
+/* ─── SPECIALISM GRID ─── */
+.spec-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.spec-card {
+  background: var(--bg2);
+  border: 1px solid var(--steel);
+  border-radius: 14px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s, background 0.25s;
+}
+.spec-card:hover {
+  border-color: rgba(59,130,246,0.5);
+  background: var(--bg3);
+}
+.spec-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--blue) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.spec-card:hover::before { opacity: 1; }
+
+.spec-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--blue-lt);
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+  display: block;
+}
+.spec-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+.spec-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
+
+.spec-pill {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--blue-glow);
+  border: 1px solid rgba(59,130,246,0.25);
+  color: var(--blue-lt);
+}
+
+/* ─── SMS UPDATE SECTION ─── */
+.sms-section {
+  background: linear-gradient(135deg, #1a2d47 0%, #1f3452 100%);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.sms-wrapper {
+  display: flex; flex-direction: column; gap: 36px;
+}
+
+.sms-headline {
+  position: relative;
+}
+
+.sms-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(34,197,94,0.1);
+  border: 1px solid rgba(34,197,94,0.25);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.75rem; font-weight: 700;
+  color: var(--sms-green);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.sms-pulse {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--sms-green);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.4; transform: scale(0.8); }
+}
+
+.sms-headline h2 {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 800; letter-spacing: -0.03em;
+  line-height: 1.06; max-width: 16ch;
+  margin-bottom: 16px;
+}
+.sms-headline h2 .green { color: var(--sms-green); }
+.sms-headline p { font-size: 0.98rem; color: var(--muted); max-width: 36ch; line-height: 1.6; }
+
+/* Phone mock */
+.phone-mock {
+  background: var(--bg);
+  border: 1.5px solid var(--steel);
+  border-radius: 24px;
+  overflow: hidden;
+  max-width: 280px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  margin: 0 auto;
+}
+.phone-bar {
+  background: var(--bg2);
+  padding: 10px 16px;
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.78rem; font-weight: 600;
+}
+.phone-bar-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sms-green); }
+
+.phone-messages { padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+
+.msg {
+  font-size: 0.8rem; line-height: 1.45;
+  border-radius: 14px;
+  padding: 10px 14px;
+  max-width: 80%;
+}
+.msg-in {
+  background: var(--bg3); border: 1px solid var(--line);
+  align-self: flex-start; color: var(--muted);
+  border-bottom-left-radius: 4px;
+}
+.msg-out {
+  background: var(--blue); color: #fff;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+.msg-sys {
+  background: rgba(34,197,94,0.1);
+  border: 1px solid rgba(34,197,94,0.2);
+  color: var(--sms-green);
+  align-self: flex-start; font-weight: 600;
+  border-bottom-left-radius: 4px;
+}
+.msg-time {
+  font-size: 0.65rem; color: var(--muted);
+  text-align: center; margin: 4px 0;
+}
+
+/* ─── HOW WE WORK / MADISON ─── */
+.process-grid {
+  display: flex; flex-direction: column; gap: 0;
+}
+
+.process-step {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 20px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.process-step:last-child { border-bottom: none; }
+
+.step-num-wrap {
+  display: flex; flex-direction: column; align-items: center; gap: 0;
+}
+.step-num {
+  width: 40px; height: 40px;
+  border: 1.5px solid var(--blue-mid);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem; font-weight: 700;
+  color: var(--blue-lt);
+  flex-shrink: 0;
+}
+.step-connector {
+  flex: 1; width: 1px;
+  background: linear-gradient(to bottom, var(--blue-mid), transparent);
+  margin-top: 4px;
+  min-height: 20px;
+}
+.process-step:last-child .step-connector { display: none; }
+
+.step-content h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+.step-content p { font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
+
+.madison-badge {
+  margin-top: 10px;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.7rem; font-weight: 600;
+  color: var(--blue-lt);
+  opacity: 0.8;
+}
+.madison-badge::before {
+  content: '⚙';
+  font-size: 0.75rem;
+}
+
+/* ─── DIGITAL HEALTH CHECK FEATURE ─── */
+.dhc-card {
+  background: var(--bg2);
+  border: 1px solid var(--steel);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.dhc-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.dhc-header h3 { font-size: 1rem; font-weight: 700; }
+.dhc-status {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 0.72rem; font-weight: 600; color: var(--sms-green);
+}
+.dhc-body { padding: 20px 24px; }
+
+.dhc-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.88rem;
+}
+.dhc-row:last-child { border-bottom: none; }
+.dhc-row .item { color: var(--muted); }
+.dhc-row .status-ok {
+  font-weight: 700; color: var(--sms-green);
+  font-size: 0.78rem;
+}
+.dhc-row .status-warn {
+  font-weight: 700; color: #f59e0b;
+  font-size: 0.78rem;
+}
+.dhc-row .status-bad {
+  font-weight: 700; color: #ef4444;
+  font-size: 0.78rem;
+}
+
+/* ─── BOOKING SECTION ─── */
+.booking-banner {
+  background: linear-gradient(135deg, #162640 0%, #1d3354 50%, #162640 100%);
+  border: 1px solid rgba(37,99,235,0.35);
+  border-radius: 16px;
+  padding: 32px 24px;
+  position: relative;
+  overflow: hidden;
+}
+.booking-banner::before {
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(37,99,235,0.2) 0%, transparent 70%);
+}
+
+.booking-banner h2 {
+  font-size: 1.6rem; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.02em;
+  max-width: 18ch; position: relative; z-index: 1;
+}
+.booking-banner p {
+  font-size: 0.92rem; color: var(--muted); margin-bottom: 24px;
+  max-width: 32ch; position: relative; z-index: 1; line-height: 1.55;
+}
+
+.booking-options {
+  display: flex; flex-direction: column; gap: 10px;
+  position: relative; z-index: 1;
+}
+
+.book-option {
+  display: flex; align-items: center; gap: 14px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 14px 16px;
+  text-decoration: none; color: var(--paper);
+  font-weight: 600; font-size: 0.9rem;
+  transition: background 0.2s, border-color 0.2s;
+}
+.book-option:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: var(--blue-mid);
+}
+.book-option .icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+}
+.book-option .icon.blue { background: rgba(37,99,235,0.25); }
+.book-option .icon.green { background: rgba(34,197,94,0.15); }
+.book-option .icon.orange { background: rgba(249,115,22,0.2); }
+
+.book-option .opt-meta { margin-top: 1px; font-size: 0.72rem; color: var(--muted); font-weight: 400; }
+
+/* ─── REVIEWS ─── */
+.reviews-grid { display: flex; flex-direction: column; gap: 12px; }
+
+.review {
+  background: var(--bg2);
+  border: 1px solid var(--steel);
+  border-radius: 14px;
+  padding: 20px;
+  position: relative;
+}
+.review-quote {
+  position: absolute; top: 16px; right: 20px;
+  font-size: 2.5rem; color: var(--blue-glow);
+  font-family: Georgia, serif; line-height: 1;
+}
+.stars { color: #fbbf24; font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 10px; }
+.review p { font-size: 0.92rem; color: #cdd7ea; line-height: 1.6; max-width: 38ch; }
+.review-who { margin-top: 12px; font-size: 0.75rem; color: var(--muted); }
+.review-who strong { color: var(--paper); }
+
+/* ─── HOURS ─── */
+.hours-table {
+  background: var(--bg2);
+  border: 1px solid var(--steel);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.hours-row {
+  display: grid; grid-template-columns: 1fr auto;
+  padding: 14px 20px;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--steel);
+}
+.hours-row:last-child { border-bottom: none; }
+.hours-row .day { color: var(--muted); }
+.hours-row .time { font-weight: 700; }
+.hours-row.today {
+  background: rgba(37,99,235,0.08);
+  border-left: 3px solid var(--blue-mid);
+}
+.hours-row.today .day { color: var(--blue-lt); }
+.hours-row .closed { color: #ef4444; font-weight: 600; }
+
+/* ─── LOCATION ─── */
+.location-card {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-top: 16px;
+}
+.map-placeholder {
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+}
+.map-placeholder iframe {
+  width: 100%; height: 100%;
+  border: 0; display: block;
+  filter: invert(0.85) hue-rotate(185deg) saturate(0.7) brightness(0.85);
+}
+.location-info { padding: 18px 20px; }
+.location-info .addr { font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+.location-info .note { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+.location-info .note strong { color: var(--blue-lt); }
+
+/* ─── CONTACT / FOOTER ─── */
+footer {
+  position: relative; z-index: 1;
+  padding: 64px 24px 80px;
+  border-top: 1px solid var(--line);
+}
+
+.contact-grid {
+  display: flex; flex-direction: column; gap: 12px;
+}
+
+.contact-row {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  background: var(--bg2);
+  border: 1px solid var(--steel);
+  border-radius: 12px;
+  padding: 16px 18px;
+  gap: 16px;
+}
+.contact-key {
+  font-size: 0.72rem; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--muted);
+  font-weight: 600; margin-bottom: 4px;
+}
+.contact-val { font-size: 0.95rem; font-weight: 700; }
+.contact-val a { color: var(--paper); text-decoration: none; }
+.contact-val a:hover { color: var(--blue-lt); }
+
+.cta-buttons {
+  display: flex; flex-direction: column; gap: 10px;
+  margin-top: 24px;
+}
+
+.cta-main {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--blue); color: #fff;
+  font-weight: 800; font-size: 1rem;
+  padding: 18px;
+  border-radius: 12px;
+  text-decoration: none;
+  box-shadow: 0 4px 24px rgba(37,99,235,0.3);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.cta-main:hover { background: var(--blue-mid); box-shadow: 0 4px 32px rgba(37,99,235,0.5); }
+
+.cta-sms {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: rgba(34,197,94,0.1);
+  border: 1.5px solid rgba(34,197,94,0.3);
+  color: var(--sms-green);
+  font-weight: 700; font-size: 0.95rem;
+  padding: 16px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.cta-sms:hover { background: rgba(34,197,94,0.18); }
+
+.footer-fine {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 0.72rem; color: #3d5070;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.06em;
+}
+
+/* ─── DESKTOP BREAKPOINTS ─── */
+@media (min-width: 640px) {
+  nav { padding: 0 48px; }
+  .nav-links { display: flex; }
+
+  .hero { padding: 100px 48px 80px; }
+  section { padding: 80px 48px; }
+  footer { padding: 80px 48px 100px; }
+  .photo-section { padding: 0 48px 80px; }
+
+  .mosaic {
+    grid-template-columns: 1.4fr 1fr 1fr;
+    grid-template-rows: 280px 160px;
+  }
+  .mosaic-item:first-child {
+    grid-column: 1; grid-row: 1 / 3;
+  }
+
+  .spec-grid { grid-template-columns: 1fr 1fr; }
+
+  .sms-wrapper { flex-direction: row; align-items: flex-start; }
+  .sms-headline { flex: 1; }
+  .phone-mock { flex-shrink: 0; margin: 0; }
+
+  .booking-options { flex-direction: row; }
+  .book-option { flex-direction: column; text-align: center; flex: 1; }
+  .book-option .icon { margin: 0 auto; }
+
+  .cta-buttons { flex-direction: row; }
+  .cta-main, .cta-sms { flex: 1; }
+
+  .reviews-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+}
+
+@media (min-width: 900px) {
+  .spec-grid { grid-template-columns: repeat(4, 1fr); }
+  .mosaic {
+    grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-rows: 320px 180px;
+  }
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.6s ease forwards; }
+.fade-up-d1 { animation-delay: 0.1s; opacity: 0; }
+.fade-up-d2 { animation-delay: 0.2s; opacity: 0; }
+.fade-up-d3 { animation-delay: 0.35s; opacity: 0; }
+.fade-up-d4 { animation-delay: 0.5s; opacity: 0; }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg class="gear-svg" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="14" cy="14" r="12.5" stroke="#93c5fd" stroke-width="1.5"/>
+      <circle cx="14" cy="14" r="5" fill="#93c5fd"/>
+      <rect x="12.5" y="0.5" width="3" height="5" rx="1.5" fill="#93c5fd"/>
+      <rect x="12.5" y="22.5" width="3" height="5" rx="1.5" fill="#93c5fd"/>
+      <rect x="0.5" y="12.5" width="5" height="3" rx="1.5" fill="#93c5fd"/>
+      <rect x="22.5" y="12.5" width="5" height="3" rx="1.5" fill="#93c5fd"/>
+      <rect x="3.4" y="3.2" width="3" height="5" rx="1.5" fill="#93c5fd" transform="rotate(45 3.4 3.2)"/>
+      <rect x="21.6" y="19.4" width="3" height="5" rx="1.5" fill="#93c5fd" transform="rotate(45 21.6 19.4)"/>
+      <rect x="3.4" y="24.8" width="5" height="3" rx="1.5" fill="#93c5fd" transform="rotate(-45 3.4 24.8)"/>
+      <rect x="19.6" y="3.2" width="5" height="3" rx="1.5" fill="#93c5fd" transform="rotate(-45 19.6 3.2)"/>
+    </svg>
+    <span class="logo-text">YOGI <span>GARAGE</span></span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how-we-work">How it works</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#book">Book in</a></li>
+  </ul>
+
+  <div class="nav-cta">
+    <a href="sms:07399944995?body=Hi%20Yogi%20Garage%2C%20I%27d%20like%20to%20book%20in%20my%20car" class="btn btn-sms">
+      💬 Text us
+    </a>
+    <a href="tel:07399944995" class="btn btn-primary">
+      Call now
+    </a>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-photo-strip"></div>
+
+  <span class="eyebrow fade-up">Unit 1 · Dunstall Welling Estate · DA16 3JH</span>
+
+  <h1 class="fade-up fade-up-d1">
+    Diesel problems<br>solved <span class="accent">properly.</span>
+  </h1>
+
+  <p class="sub fade-up fade-up-d2">
+    DPF cleaning, AdBlue faults, timing belts and full diagnostics —
+    by specialists who explain the issue before they fix it.
+    And yes, we'll text you updates throughout.
+  </p>
+
+  <div class="hero-actions fade-up fade-up-d3">
+    <a href="#book" class="btn btn-primary btn-lg">Book a service</a>
+    <a href="sms:07399944995?body=Hi%2C%20can%20I%20get%20an%20update%20on%20my%20car%3F" class="btn btn-sms btn-lg">💬 Request update by text</a>
+  </div>
+
+  <div class="hero-trust fade-up fade-up-d4">
+    <div class="trust-chip"><span class="dot"></span> 5.0★ Google</div>
+    <div class="trust-chip"><span class="dot"></span> 3-month warranty</div>
+    <div class="trust-chip green"><span class="dot"></span> SMS updates included</div>
+    <div class="trust-chip"><span class="dot"></span> Collection available</div>
+  </div>
+</div>
+
+<!-- ─── PHOTO MOSAIC ─── -->
+<div class="photo-section">
+  <div class="mosaic">
+    <div class="mosaic-item">
+      <img src="img/yogi-mechanic-lift.jpg" alt="Yogi Garage mechanic working under raised vehicle">
+      <span class="mosaic-label">On the ramp</span>
+    </div>
+    <div class="mosaic-item">
+      <img src="img/yogi-workshop.jpg" alt="Yogi Garage workshop interior">
+      <span class="mosaic-label">Our workshop</span>
+    </div>
+    <div class="mosaic-item">
+      <img src="img/yogi-engine-detail.jpg" alt="Engine component diagnostics">
+      <span class="mosaic-label">Diagnostics</span>
+    </div>
+    <div class="mosaic-item" style="grid-column:2;grid-row:2">
+      <img src="img/yogi-bmw-lift.jpg" alt="BMW on two-post lift">
+      <span class="mosaic-label">Vehicle lifted</span>
+    </div>
+    <div class="mosaic-item" style="grid-column:3;grid-row:2">
+      <img src="img/yogi-audi-bonnet.jpg" alt="Audi engine bay open">
+      <span class="mosaic-label">Under the bonnet</span>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SERVICES ─── -->
+<section id="services">
+  <div class="section-label">
+    <span class="eyebrow">Specialisms</span>
+    <div class="section-line"></div>
+  </div>
+  <h2 class="section-title">The jobs other garages <span class="accent">send away.</span></h2>
+
+  <div class="spec-grid">
+    <div class="spec-card">
+      <span class="spec-num">01</span>
+      <h3>DPF Cleaning</h3>
+      <p>Restore lost power and clear warning lights. Proper forced regeneration — not a reset that comes back in a fortnight.</p>
+      <span class="spec-pill">Diesel specialist</span>
+    </div>
+    <div class="spec-card">
+      <span class="spec-num">02</span>
+      <h3>AdBlue System Repairs</h3>
+      <p>Pump, injector, and sensor faults diagnosed and fixed. Your diesel stays road-legal and passes its MOT first time.</p>
+      <span class="spec-pill">Euro 6 / SCR systems</span>
+    </div>
+    <div class="spec-card">
+      <span class="spec-num">03</span>
+      <h3>Timing Belts &amp; Clutches</h3>
+      <p>The jobs that destroy an engine if they're rushed. We don't rush them. Correct torque, correct sequence, every time.</p>
+      <span class="spec-pill">All makes welcome</span>
+    </div>
+    <div class="spec-card">
+      <span class="spec-num">04</span>
+      <h3>Full Diagnostics</h3>
+      <p>Live data, fault codes and real-world test drives. We find the cause — not just the symptom showing on the dash.</p>
+      <span class="spec-pill">OBD + manufacturer tools</span>
+    </div>
+    <div class="spec-card">
+      <span class="spec-num">05</span>
+      <h3>Brakes</h3>
+      <p>Discs, pads, callipers and fluid. Priced fairly, done on the day whenever we can.</p>
+    </div>
+    <div class="spec-card">
+      <span class="spec-num">06</span>
+      <h3>Full &amp; Interim Servicing</h3>
+      <p>Manufacturer-spec service intervals, genuine or OE-equivalent parts, and a full digital check sheet sent to your phone.</p>
+      <span class="spec-pill">Service history maintained</span>
+    </div>
+    <div class="spec-card">
+      <span class="spec-num">07</span>
+      <h3>MOT Prep</h3>
+      <p>Pre-MOT inspection to find and fix anything that could fail — maximising your chances of a clean first pass.</p>
+    </div>
+    <div class="spec-card">
+      <span class="spec-num">08</span>
+      <h3>Collection &amp; Drop-off</h3>
+      <p>Can't get to us? We'll come to you. Local collection and return available — great for those without a spare car or driver.</p>
+      <span class="spec-pill">Local SE London</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SMS UPDATE SECTION ─── -->
+<section class="sms-section" id="updates">
+  <div class="sms-wrapper">
+    <div class="sms-headline">
+      <div class="sms-badge">
+        <span class="sms-pulse"></span>
+        Customer favourite
+      </div>
+
+      <h2>Your car, your update — <span class="green">by text.</span></h2>
+
+      <p>
+        No hold music. No chasing calls. Text us at any point
+        and we'll reply with a real status update, honest ETA,
+        and any decisions you need to make.
+      </p>
+
+      <div style="margin-top:28px; display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="sms:07399944995?body=Hi%20Yogi%20Garage%2C%20can%20I%20get%20an%20update%20on%20my%20car%3F"
+           class="btn btn-sms btn-lg">
+          💬 Text for an update now
+        </a>
+        <a href="tel:07399944995" class="btn btn-ghost btn-lg" style="border-color:rgba(34,197,94,0.25); color:var(--sms-green)">
+          Call instead
+        </a>
+      </div>
+
+      <p style="margin-top:18px; font-size:0.8rem; color:var(--muted);">
+        "Great communication by text, super fast service. Would definitely use again." — Emma ★★★★★
+      </p>
+    </div>
+
+    <!-- Phone mock-up -->
+    <div class="phone-mock">
+      <div class="phone-bar">
+        <span class="phone-bar-dot"></span>
+        <span style="flex:1;">Yogi Garage · 07399 944995</span>
+      </div>
+      <div class="phone-messages">
+        <span class="msg-time">10:14am</span>
+        <div class="msg msg-in">Hi — any update on my Audi? Left it this morning</div>
+        <div class="msg msg-sys">
+          ✅ On the ramp now. DPF cleaning underway — looking good. Ready by 2pm.
+        </div>
+        <span class="msg-time">10:22am</span>
+        <div class="msg msg-out">That's great, thanks!</div>
+        <span class="msg-time">1:45pm</span>
+        <div class="msg msg-sys">
+          🔧 All done. Also spotted worn rear brake pads — £85 fitted if you want us to do them. Your call.
+        </div>
+        <div class="msg msg-out">Yes please go ahead 👍</div>
+        <span class="msg-time">3:30pm</span>
+        <div class="msg msg-sys">✅ Ready to collect. Total: £310 inc DPF + brakes.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOW WE WORK / MADISON FEATURES ─── -->
+<section id="how-we-work">
+  <div class="section-label">
+    <span class="eyebrow">How it works</span>
+    <div class="section-line"></div>
+  </div>
+  <h2 class="section-title">Modern garage, <span class="accent">digital experience.</span></h2>
+
+  <div style="margin-bottom:32px;">
+    <p style="font-size:0.95rem; color:var(--muted); max-width:44ch; line-height:1.65;">
+      We're not just fixing cars well — we keep you informed and in control
+      at every step, with digital tools that put the experience head and shoulders
+      above most independent garages.
+    </p>
+  </div>
+
+  <div style="display:grid; gap:24px;">
+    <!-- Process steps -->
+    <div class="process-grid">
+      <div class="process-step">
+        <div class="step-num-wrap">
+          <div class="step-num">1</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <h3>Book online or text us directly</h3>
+          <p>Skip the hold music. Book a slot online in under 60 seconds, or simply text the number above. We'll confirm same day.</p>
+          <span class="madison-badge">Online booking portal</span>
+        </div>
+      </div>
+
+      <div class="process-step">
+        <div class="step-num-wrap">
+          <div class="step-num">2</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <h3>Digital health check on arrival</h3>
+          <p>As soon as your car's on the ramp we run a full digital vehicle health check — photos and notes sent straight to your phone so you can see exactly what we found.</p>
+          <span class="madison-badge">Digital Vehicle Health Check (DVHC)</span>
+        </div>
+      </div>
+
+      <div class="process-step">
+        <div class="step-num-wrap">
+          <div class="step-num">3</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <h3>Approve work by text — no surprises</h3>
+          <p>Any additional work gets quoted first. You approve or decline by text. Nothing happens without your sign-off.</p>
+          <span class="madison-badge">SMS authorisation workflow</span>
+        </div>
+      </div>
+
+      <div class="process-step">
+        <div class="step-num-wrap">
+          <div class="step-num">4</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <h3>Collect with your full service record</h3>
+          <p>Every job is logged digitally. Your service history is on file — accessible any time. Useful for resale, warranty claims, or just peace of mind.</p>
+          <span class="madison-badge">Permanent digital service history</span>
+        </div>
+      </div>
+
+      <div class="process-step">
+        <div class="step-num-wrap">
+          <div class="step-num">5</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <h3>Automatic reminders — MOT &amp; service due</h3>
+          <p>We'll remind you when your next service or MOT is coming up. No more missed renewals, no more expensive last-minute surprises.</p>
+          <span class="madison-badge">Automated service reminders</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Digital Health Check Card -->
+    <div class="dhc-card">
+      <div class="dhc-header">
+        <div>
+          <h3>Digital Vehicle Health Check</h3>
+          <p style="font-size:0.78rem; color:var(--muted); margin-top:4px;">2019 Audi A4 2.0 TDI · VW Group diesel</p>
+        </div>
+        <div class="dhc-status">
+          <span class="sms-pulse"></span> Sent to your phone
+        </div>
+      </div>
+      <div class="dhc-body">
+        <div class="dhc-row">
+          <span class="item">Engine oil level</span>
+          <span class="status-ok">✓ OK</span>
+        </div>
+        <div class="dhc-row">
+          <span class="item">DPF soot load</span>
+          <span class="status-warn">⚠ 78% — recommend clean</span>
+        </div>
+        <div class="dhc-row">
+          <span class="item">AdBlue level</span>
+          <span class="status-ok">✓ OK</span>
+        </div>
+        <div class="dhc-row">
+          <span class="item">Front brake pads</span>
+          <span class="status-ok">✓ OK</span>
+        </div>
+        <div class="dhc-row">
+          <span class="item">Rear brake pads</span>
+          <span class="status-warn">⚠ 4mm remaining</span>
+        </div>
+        <div class="dhc-row">
+          <span class="item">Timing belt</span>
+          <span class="status-bad">❌ Overdue — 97k miles</span>
+        </div>
+        <div class="dhc-row">
+          <span class="item">Coolant</span>
+          <span class="status-ok">✓ OK</span>
+        </div>
+        <div style="margin-top:14px; background:rgba(37,99,235,0.08); border:1px solid rgba(37,99,235,0.2); border-radius:8px; padding:12px 14px; font-size:0.8rem; color:var(--blue-lt);">
+          📱 Report with photos sent via SMS · 14 Jun 2025 · 11:22am
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BOOK ─── -->
+<section id="book" style="border-top:none; padding-top:0;">
+  <div class="booking-banner">
+    <h2>Ready to book in?</h2>
+    <p>
+      Three ways to get started. We reply fast — most enquiries confirmed within the hour.
+    </p>
+    <div class="booking-options">
+      <a href="sms:07399944995?body=Hi%20Yogi%20Garage%2C%20I%27d%20like%20to%20book%20in%20my%20car"
+         class="book-option">
+        <div class="icon green">💬</div>
+        <div>
+          <div>Text to book</div>
+          <div class="opt-meta">Fast · No hold music · Preferred</div>
+        </div>
+      </a>
+      <a href="tel:07399944995" class="book-option">
+        <div class="icon blue">📞</div>
+        <div>
+          <div>Call us</div>
+          <div class="opt-meta">07399 944 995</div>
+        </div>
+      </a>
+      <a href="https://bookmygarage.com/garage-detail/yogi-garage-ltdda163jh/" target="_blank" class="book-option" rel="noopener">
+        <div class="icon orange">🔧</div>
+        <div>
+          <div>BookMyGarage</div>
+          <div class="opt-meta">Online booking platform</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── REVIEWS ─── -->
+<section id="reviews">
+  <div class="section-label">
+    <span class="eyebrow">Google Reviews</span>
+    <div class="section-line"></div>
+  </div>
+  <h2 class="section-title">Why people <span class="accent">come back.</span></h2>
+
+  <div class="reviews-grid">
+    <div class="review">
+      <span class="review-quote">"</span>
+      <div class="stars">★★★★★</div>
+      <p>Very helpful. Came to collect my car and brought it back as I was unable to drive following surgery. Kept me informed of price and drop off time. Highly recommend.</p>
+      <div class="review-who"><strong>Miriam</strong> · MINI Countryman</div>
+    </div>
+    <div class="review">
+      <span class="review-quote">"</span>
+      <div class="stars">★★★★★</div>
+      <p>Great communication by text, super fast service. Would definitely use again.</p>
+      <div class="review-who"><strong>Emma</strong> · Google Review</div>
+    </div>
+    <div class="review">
+      <span class="review-quote">"</span>
+      <div class="stars">★★★★★</div>
+      <p>All good from start to finish, good communication, friendly.</p>
+      <div class="review-who"><strong>Rachid</strong> · Nissan Qashqai</div>
+    </div>
+    <div class="review" style="background: linear-gradient(135deg, var(--bg2), var(--bg3)); border-color: rgba(37,99,235,0.2);">
+      <div style="font-size:2rem; margin-bottom:12px;">⭐</div>
+      <p style="font-size:1.1rem; font-weight:700; margin-bottom:6px;">5.0 on Google</p>
+      <p style="font-size:0.88rem; color:var(--muted);">All verified reviews from real customers. No incentivised feedback.</p>
+      <div style="margin-top:16px;">
+        <a href="https://g.page/r/YOGIGARAGE/review" target="_blank" rel="noopener"
+           style="font-size:0.8rem; color:var(--blue-lt); text-decoration:none; font-weight:600;">
+          Leave us a review →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOURS + LOCATION ─── -->
+<section>
+  <div style="display:grid; gap:32px;">
+    <div>
+      <div class="section-label">
+        <span class="eyebrow">Opening hours</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="hours-table">
+        <div class="hours-row">
+          <span class="day">Monday</span><span class="time">9:00 – 17:00</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">Tuesday</span><span class="time">9:00 – 17:00</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">Wednesday</span><span class="time">9:00 – 17:00</span>
+        </div>
+        <div class="hours-row today">
+          <span class="day">Thursday · Today</span><span class="time">9:00 – 17:00</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">Friday</span><span class="time">9:00 – 17:00</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">Saturday</span><span class="time">9:00 – 12:00</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">Sunday</span><span class="closed">Closed</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">
+        <span class="eyebrow">Location</span>
+        <div class="section-line"></div>
+      </div>
+      <div class="location-card">
+        <div class="map-placeholder">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2414.351896915463!2d0.10877930000000001!3d51.4663699!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47d8afb6279cb3a9%3A0xe6570f666ab93b86!2sYogi%20Garage%20Ltd!5e1!3m2!1sen!2suk!4v1781796901178!5m2!1sen!2suk" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="location-info">
+          <div class="addr">Unit 1, Dunstall Welling Estate<br>Leigh Place, Welling, DA16 3JH</div>
+          <div class="note" style="margin-top:8px;">
+            <strong>Tucked into the estate — not signposted from the main road.</strong>
+            Enter via Leigh Place off Upper Wickham Lane. We're in the first unit on the left.
+            Not sure? Text us and we'll talk you in.
+          </div>
+          <a href="https://maps.google.com/?q=Unit+1+Dunstall+Welling+Estate+Leigh+Place+Welling+DA16+3JH"
+             target="_blank" rel="noopener"
+             style="display:inline-block; margin-top:14px; font-size:0.8rem; color:var(--blue-lt); text-decoration:none; font-weight:600;">
+            Open in Google Maps →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="section-label">
+    <span class="eyebrow">Get in touch</span>
+    <div class="section-line"></div>
+  </div>
+  <h2 class="section-title" style="max-width:100%">Let's get your car <span class="accent">sorted.</span></h2>
+
+  <div class="contact-grid">
+    <div class="contact-row">
+      <div>
+        <div class="contact-key">Phone / Text</div>
+        <div class="contact-val"><a href="tel:07399944995">07399 944 995</a></div>
+      </div>
+    </div>
+    <div class="contact-row">
+      <div>
+        <div class="contact-key">Address</div>
+        <div class="contact-val">Unit 1, Dunstall Welling Estate<br><span style="font-size:0.85rem; font-weight:400; color:var(--muted);">Leigh Place, Welling DA16 3JH</span></div>
+      </div>
+    </div>
+    <div class="contact-row">
+      <div>
+        <div class="contact-key">Warranty</div>
+        <div class="contact-val">3 months, parts &amp; labour</div>
+      </div>
+    </div>
+    <div class="contact-row">
+      <div>
+        <div class="contact-key">Company</div>
+        <div class="contact-val" style="font-size:0.85rem; font-weight:500;">Yogi Garage Ltd · No. 16305753</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-buttons" style="margin-top:24px;">
+    <a href="tel:07399944995" class="cta-main">
+      📞 Call 07399 944 995
+    </a>
+    <a href="sms:07399944995?body=Hi%20Yogi%20Garage%2C%20I%27d%20like%20to%20book%20in%20my%20car"
+       class="cta-sms">
+      💬 Text to book
+    </a>
+  </div>
+
+  <p class="footer-fine">YOGI GARAGE LTD · COMPANY NO. 16305753 · WELLING, SE LONDON</p>
+</footer>
+
+</body>
+</html>
